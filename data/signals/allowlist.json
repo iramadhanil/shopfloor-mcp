@@ -1,0 +1,52 @@
+{
+  "signals": [
+    {
+      "name": "L1.Placer.Nozzle07.VacuumKPa",
+      "node_id": "ns=2;s=L1.Placer.Nozzle07.VacuumKPa",
+      "unit": "kPa",
+      "low": -95.0,
+      "high": -70.0,
+      "description": "Vacuum at nozzle 7 while holding a part; closer to 0 is weaker"
+    },
+    {
+      "name": "L1.Placer.Nozzle08.VacuumKPa",
+      "node_id": "ns=2;s=L1.Placer.Nozzle08.VacuumKPa",
+      "unit": "kPa",
+      "low": -95.0,
+      "high": -70.0,
+      "description": "Vacuum at nozzle 8 while holding a part; closer to 0 is weaker"
+    },
+    {
+      "name": "L1.Placer.MispicksPerMinute",
+      "node_id": "ns=2;s=L1.Placer.MispicksPerMinute",
+      "unit": "1/min",
+      "low": 0.0,
+      "high": 4.0,
+      "description": "Failed pick-ups per minute, all nozzles"
+    },
+    {
+      "name": "L1.Placer.PlacementsPerMinute",
+      "node_id": "ns=2;s=L1.Placer.PlacementsPerMinute",
+      "unit": "1/min",
+      "low": 300.0,
+      "high": 700.0,
+      "description": "Parts placed per minute"
+    },
+    {
+      "name": "L1.Oven.Zone5TempC",
+      "node_id": "ns=2;s=L1.Oven.Zone5TempC",
+      "unit": "degC",
+      "low": 238.0,
+      "high": 250.0,
+      "description": "Reflow oven peak zone temperature"
+    },
+    {
+      "name": "L2.Printer.SqueegeePressureN",
+      "node_id": "ns=2;s=L2.Printer.SqueegeePressureN",
+      "unit": "N",
+      "low": 45.0,
+      "high": 60.0,
+      "description": "Solder paste printer squeegee pressure"
+    }
+  ]
+}

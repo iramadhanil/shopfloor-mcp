@@ -1,0 +1,453 @@
+{
+  "question": "Why did work order WO-1003 lose yield, and what fixed it?",
+  "steps": [
+    {
+      "server": "mes",
+      "tool": "mes_get_work_order_quality",
+      "args": {
+        "id": "WO-1001"
+      },
+      "result": {
+        "id": "WO-1001",
+        "line": "L1",
+        "product": "CTRL-A",
+        "status": "completed",
+        "started_at": "2026-01-15T06:00:00Z",
+        "ended_at": "2026-01-15T07:30:00Z",
+        "planned_qty": 400,
+        "inspected": 400,
+        "passed": 394,
+        "failed": 6,
+        "first_pass_yield_percent": 98.5
+      }
+    },
+    {
+      "server": "mes",
+      "tool": "mes_get_work_order_quality",
+      "args": {
+        "id": "WO-1003"
+      },
+      "result": {
+        "id": "WO-1003",
+        "line": "L1",
+        "product": "CTRL-A",
+        "status": "completed",
+        "started_at": "2026-01-15T09:25:00Z",
+        "ended_at": "2026-01-15T11:30:00Z",
+        "planned_qty": 480,
+        "inspected": 480,
+        "passed": 436,
+        "failed": 44,
+        "first_pass_yield_percent": 90.83
+      }
+    },
+    {
+      "server": "mes",
+      "tool": "mes_get_defect_pareto",
+      "args": {
+        "work_order": "WO-1003"
+      },
+      "result": {
+        "group_by": "defect",
+        "boards_inspected": 480,
+        "boards_failed": 44,
+        "groups": [
+          {
+            "key": "MISSING",
+            "count": 31,
+            "share_percent": 70.45,
+            "cumulative_percent": 70.45
+          },
+          {
+            "key": "SHIFTED",
+            "count": 9,
+            "share_percent": 20.45,
+            "cumulative_percent": 90.91
+          },
+          {
+            "key": "BRIDGE",
+            "count": 3,
+            "share_percent": 6.82,
+            "cumulative_percent": 97.73
+          },
+          {
+            "key": "TOMBSTONE",
+            "count": 1,
+            "share_percent": 2.27,
+            "cumulative_percent": 100
+          }
+        ]
+      }
+    },
+    {
+      "server": "mes",
+      "tool": "mes_get_defect_pareto",
+      "args": {
+        "work_order": "WO-1003",
+        "defect": "MISSING",
+        "group_by": "position"
+      },
+      "result": {
+        "group_by": "position",
+        "boards_inspected": 480,
+        "boards_failed": 31,
+        "groups": [
+          {
+            "key": "C21",
+            "count": 31,
+            "share_percent": 100,
+            "cumulative_percent": 100
+          }
+        ]
+      }
+    },
+    {
+      "server": "opcua",
+      "tool": "opcua_list_signals",
+      "args": {
+        "contains": "L1.Placer"
+      },
+      "result": {
+        "total": 4,
+        "signals": [
+          {
+            "name": "L1.Placer.Nozzle07.VacuumKPa",
+            "unit": "kPa",
+            "normal_low": -95.0,
+            "normal_high": -70.0,
+            "description": "Vacuum at nozzle 7 while holding a part; closer to 0 is weaker"
+          },
+          {
+            "name": "L1.Placer.Nozzle08.VacuumKPa",
+            "unit": "kPa",
+            "normal_low": -95.0,
+            "normal_high": -70.0,
+            "description": "Vacuum at nozzle 8 while holding a part; closer to 0 is weaker"
+          },
+          {
+            "name": "L1.Placer.MispicksPerMinute",
+            "unit": "1/min",
+            "normal_low": 0.0,
+            "normal_high": 4.0,
+            "description": "Failed pick-ups per minute, all nozzles"
+          },
+          {
+            "name": "L1.Placer.PlacementsPerMinute",
+            "unit": "1/min",
+            "normal_low": 300.0,
+            "normal_high": 700.0,
+            "description": "Parts placed per minute"
+          }
+        ],
+        "next_offset": null
+      }
+    },
+    {
+      "server": "opcua",
+      "tool": "opcua_get_signal_history",
+      "args": {
+        "name": "L1.Placer.Nozzle07.VacuumKPa",
+        "start": "2026-01-15T08:00:00Z",
+        "end": "2026-01-15T13:00:00Z",
+        "buckets": 10
+      },
+      "result": {
+        "name": "L1.Placer.Nozzle07.VacuumKPa",
+        "unit": "kPa",
+        "normal_low": -95.0,
+        "normal_high": -70.0,
+        "samples": 300,
+        "bad_samples": 0,
+        "samples_out_of_range": 99,
+        "first_out_of_range_at": "2026-01-15T10:03:00Z",
+        "buckets": [
+          {
+            "start": "2026-01-15T08:00:00Z",
+            "minimum": -85.6,
+            "mean": -84.04,
+            "maximum": -82.7
+          },
+          {
+            "start": "2026-01-15T08:30:00Z",
+            "minimum": -85.7,
+            "mean": -84.06,
+            "maximum": -82.4
+          },
+          {
+            "start": "2026-01-15T09:00:00Z",
+            "minimum": -83.6,
+            "mean": -80.96,
+            "maximum": -76.0
+          },
+          {
+            "start": "2026-01-15T09:30:00Z",
+            "minimum": -78.1,
+            "mean": -74.37,
+            "maximum": -70.5
+          },
+          {
+            "start": "2026-01-15T10:00:00Z",
+            "minimum": -71.0,
+            "mean": -67.75,
+            "maximum": -64.4
+          },
+          {
+            "start": "2026-01-15T10:30:00Z",
+            "minimum": -64.3,
+            "mean": -61.39,
+            "maximum": -57.3
+          },
+          {
+            "start": "2026-01-15T11:00:00Z",
+            "minimum": -59.3,
+            "mean": -57.84,
+            "maximum": -56.3
+          },
+          {
+            "start": "2026-01-15T11:30:00Z",
+            "minimum": -85.5,
+            "mean": -71.11,
+            "maximum": -57.1
+          },
+          {
+            "start": "2026-01-15T12:00:00Z",
+            "minimum": -85.6,
+            "mean": -83.87,
+            "maximum": -82.1
+          },
+          {
+            "start": "2026-01-15T12:30:00Z",
+            "minimum": -85.3,
+            "mean": -83.98,
+            "maximum": -82.0
+          }
+        ]
+      }
+    },
+    {
+      "server": "opcua",
+      "tool": "opcua_get_signal_history",
+      "args": {
+        "name": "L1.Placer.Nozzle08.VacuumKPa",
+        "start": "2026-01-15T08:00:00Z",
+        "end": "2026-01-15T13:00:00Z",
+        "buckets": 10
+      },
+      "result": {
+        "name": "L1.Placer.Nozzle08.VacuumKPa",
+        "unit": "kPa",
+        "normal_low": -95.0,
+        "normal_high": -70.0,
+        "samples": 300,
+        "bad_samples": 0,
+        "samples_out_of_range": 0,
+        "first_out_of_range_at": null,
+        "buckets": [
+          {
+            "start": "2026-01-15T08:00:00Z",
+            "minimum": -85.8,
+            "mean": -83.9,
+            "maximum": -81.9
+          },
+          {
+            "start": "2026-01-15T08:30:00Z",
+            "minimum": -85.6,
+            "mean": -84.22,
+            "maximum": -82.7
+          },
+          {
+            "start": "2026-01-15T09:00:00Z",
+            "minimum": -85.0,
+            "mean": -83.81,
+            "maximum": -82.1
+          },
+          {
+            "start": "2026-01-15T09:30:00Z",
+            "minimum": -86.2,
+            "mean": -84.11,
+            "maximum": -82.4
+          },
+          {
+            "start": "2026-01-15T10:00:00Z",
+            "minimum": -85.1,
+            "mean": -84.12,
+            "maximum": -82.7
+          },
+          {
+            "start": "2026-01-15T10:30:00Z",
+            "minimum": -86.0,
+            "mean": -84.03,
+            "maximum": -82.2
+          },
+          {
+            "start": "2026-01-15T11:00:00Z",
+            "minimum": -85.7,
+            "mean": -83.97,
+            "maximum": -83.0
+          },
+          {
+            "start": "2026-01-15T11:30:00Z",
+            "minimum": -85.5,
+            "mean": -83.92,
+            "maximum": -82.4
+          },
+          {
+            "start": "2026-01-15T12:00:00Z",
+            "minimum": -86.3,
+            "mean": -84.25,
+            "maximum": -82.2
+          },
+          {
+            "start": "2026-01-15T12:30:00Z",
+            "minimum": -85.5,
+            "mean": -83.95,
+            "maximum": -82.6
+          }
+        ]
+      }
+    },
+    {
+      "server": "opcua",
+      "tool": "opcua_get_signal_history",
+      "args": {
+        "name": "L1.Placer.MispicksPerMinute",
+        "start": "2026-01-15T08:00:00Z",
+        "end": "2026-01-15T13:00:00Z",
+        "buckets": 10
+      },
+      "result": {
+        "name": "L1.Placer.MispicksPerMinute",
+        "unit": "1/min",
+        "normal_low": 0.0,
+        "normal_high": 4.0,
+        "samples": 300,
+        "bad_samples": 0,
+        "samples_out_of_range": 100,
+        "first_out_of_range_at": "2026-01-15T09:36:00Z",
+        "buckets": [
+          {
+            "start": "2026-01-15T08:00:00Z",
+            "minimum": 0.0,
+            "mean": 1.57,
+            "maximum": 3.0
+          },
+          {
+            "start": "2026-01-15T08:30:00Z",
+            "minimum": 0.0,
+            "mean": 1.43,
+            "maximum": 3.0
+          },
+          {
+            "start": "2026-01-15T09:00:00Z",
+            "minimum": 0.0,
+            "mean": 2.4,
+            "maximum": 4.0
+          },
+          {
+            "start": "2026-01-15T09:30:00Z",
+            "minimum": 4.0,
+            "mean": 5.33,
+            "maximum": 7.0
+          },
+          {
+            "start": "2026-01-15T10:00:00Z",
+            "minimum": 5.0,
+            "mean": 8.0,
+            "maximum": 10.0
+          },
+          {
+            "start": "2026-01-15T10:30:00Z",
+            "minimum": 0.0,
+            "mean": 6.07,
+            "maximum": 12.0
+          },
+          {
+            "start": "2026-01-15T11:00:00Z",
+            "minimum": 11.0,
+            "mean": 12.4,
+            "maximum": 14.0
+          },
+          {
+            "start": "2026-01-15T11:30:00Z",
+            "minimum": 0.0,
+            "mean": 0.5,
+            "maximum": 2.0
+          },
+          {
+            "start": "2026-01-15T12:00:00Z",
+            "minimum": 0.0,
+            "mean": 1.2,
+            "maximum": 2.0
+          },
+          {
+            "start": "2026-01-15T12:30:00Z",
+            "minimum": 0.0,
+            "mean": 1.17,
+            "maximum": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "server": "mes",
+      "tool": "mes_list_downtime",
+      "args": {
+        "line": "L1",
+        "from": "2026-01-15T09:00:00Z",
+        "to": "2026-01-15T12:00:00Z"
+      },
+      "result": {
+        "total_minutes": 32,
+        "events": [
+          {
+            "line": "L1",
+            "started_at": "2026-01-15T09:20:00Z",
+            "ended_at": "2026-01-15T09:25:00Z",
+            "station": "LINE",
+            "reason": "CHANGEOVER",
+            "note": "CTRL-B to CTRL-A",
+            "minutes": 5
+          },
+          {
+            "line": "L1",
+            "started_at": "2026-01-15T10:48:00Z",
+            "ended_at": "2026-01-15T11:00:00Z",
+            "station": "PLACER",
+            "reason": "MISPICK_ALARM",
+            "note": "Repeated pick-up errors, feeder reseated, restarted",
+            "minutes": 12
+          },
+          {
+            "line": "L1",
+            "started_at": "2026-01-15T11:30:00Z",
+            "ended_at": "2026-01-15T11:45:00Z",
+            "station": "PLACER",
+            "reason": "MISPICK_ALARM",
+            "note": "Repeated pick-up errors, nozzle 7 cleaned and filter replaced",
+            "minutes": 15
+          }
+        ]
+      }
+    },
+    {
+      "server": "mes",
+      "tool": "mes_get_work_order_quality",
+      "args": {
+        "id": "WO-1004"
+      },
+      "result": {
+        "id": "WO-1004",
+        "line": "L1",
+        "product": "CTRL-B",
+        "status": "completed",
+        "started_at": "2026-01-15T11:45:00Z",
+        "ended_at": "2026-01-15T13:30:00Z",
+        "planned_qty": 420,
+        "inspected": 420,
+        "passed": 415,
+        "failed": 5,
+        "first_pass_yield_percent": 98.81
+      }
+    }
+  ]
+}

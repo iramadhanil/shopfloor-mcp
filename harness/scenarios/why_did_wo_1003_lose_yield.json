@@ -1,0 +1,15 @@
+{
+  "question": "Why did work order WO-1003 lose yield, and what fixed it?",
+  "steps": [
+    { "server": "mes", "tool": "mes_get_work_order_quality", "args": { "id": "WO-1001" } },
+    { "server": "mes", "tool": "mes_get_work_order_quality", "args": { "id": "WO-1003" } },
+    { "server": "mes", "tool": "mes_get_defect_pareto", "args": { "work_order": "WO-1003" } },
+    { "server": "mes", "tool": "mes_get_defect_pareto", "args": { "work_order": "WO-1003", "defect": "MISSING", "group_by": "position" } },
+    { "server": "opcua", "tool": "opcua_list_signals", "args": { "contains": "L1.Placer" } },
+    { "server": "opcua", "tool": "opcua_get_signal_history", "args": { "name": "L1.Placer.Nozzle07.VacuumKPa", "start": "2026-01-15T08:00:00Z", "end": "2026-01-15T13:00:00Z", "buckets": 10 } },
+    { "server": "opcua", "tool": "opcua_get_signal_history", "args": { "name": "L1.Placer.Nozzle08.VacuumKPa", "start": "2026-01-15T08:00:00Z", "end": "2026-01-15T13:00:00Z", "buckets": 10 } },
+    { "server": "opcua", "tool": "opcua_get_signal_history", "args": { "name": "L1.Placer.MispicksPerMinute", "start": "2026-01-15T08:00:00Z", "end": "2026-01-15T13:00:00Z", "buckets": 10 } },
+    { "server": "mes", "tool": "mes_list_downtime", "args": { "line": "L1", "from": "2026-01-15T09:00:00Z", "to": "2026-01-15T12:00:00Z" } },
+    { "server": "mes", "tool": "mes_get_work_order_quality", "args": { "id": "WO-1004" } }
+  ]
+}

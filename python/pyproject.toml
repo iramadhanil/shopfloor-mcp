@@ -1,0 +1,26 @@
+[project]
+name = "shopfloor-mcp"
+version = "0.1.0"
+description = "Read-only, audited MCP access to OPC UA machine signals, with a plant simulator and a replay harness"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["mcp>=2.4,<3", "asyncua>=3,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.15"]
+
+[project.scripts]
+shopfloor-opcua-mcp = "shopfloor_mcp.opcua_server:main"
+shopfloor-plant-sim = "shopfloor_mcp.plant_sim:main"
+shopfloor-replay = "shopfloor_mcp.replay:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

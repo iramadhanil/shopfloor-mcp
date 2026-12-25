@@ -1,0 +1,9 @@
+{
+  "question": "Is line L2 healthy right now?",
+  "steps": [
+    { "server": "mes", "tool": "mes_list_work_orders", "args": { "line": "L2", "status": "running" } },
+    { "server": "mes", "tool": "mes_get_defect_pareto", "args": { "work_order": "WO-2003", "group_by": "station" } },
+    { "server": "opcua", "tool": "opcua_read_signals", "args": { "names": ["L2.Printer.SqueegeePressureN"] } },
+    { "server": "opcua", "tool": "opcua_get_signal_history", "args": { "name": "L2.Printer.SqueegeePressureN", "start": "2026-01-15T11:00:00Z", "end": "2026-01-15T14:00:00Z", "buckets": 6 } }
+  ]
+}

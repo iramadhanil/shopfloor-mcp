@@ -1,0 +1,10 @@
+{
+  "question": "What happens when an agent asks for something it may not see, or that does not exist?",
+  "steps": [
+    { "server": "opcua", "tool": "opcua_read_signals", "args": { "names": ["L1.Oven.Zone5TempC", "L1.Placer.RecipeSpeedPercent"] } },
+    { "server": "opcua", "tool": "opcua_read_signals", "args": { "names": ["ns=2;s=L1.Placer.RecipeSpeedPercent"] } },
+    { "server": "opcua", "tool": "opcua_get_signal_history", "args": { "name": "L1.Oven.Zone5TempC", "start": "2026-01-15T12:00:00Z", "end": "2026-01-15T11:00:00Z" } },
+    { "server": "mes", "tool": "mes_get_work_order_quality", "args": { "id": "WO-9999" } },
+    { "server": "mes", "tool": "mes_get_defect_pareto", "args": { "work_order": "WO-9999" } }
+  ]
+}

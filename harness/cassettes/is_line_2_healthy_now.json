@@ -1,0 +1,134 @@
+{
+  "question": "Is line L2 healthy right now?",
+  "steps": [
+    {
+      "server": "mes",
+      "tool": "mes_list_work_orders",
+      "args": {
+        "line": "L2",
+        "status": "running"
+      },
+      "result": {
+        "total": 1,
+        "work_orders": [
+          {
+            "id": "WO-2003",
+            "line": "L2",
+            "product": "PSU-D",
+            "status": "running",
+            "started_at": "2026-01-15T12:25:00Z",
+            "ended_at": null,
+            "planned_qty": 300
+          }
+        ],
+        "next_offset": null
+      }
+    },
+    {
+      "server": "mes",
+      "tool": "mes_get_defect_pareto",
+      "args": {
+        "work_order": "WO-2003",
+        "group_by": "station"
+      },
+      "result": {
+        "group_by": "station",
+        "boards_inspected": 140,
+        "boards_failed": 15,
+        "groups": [
+          {
+            "key": "PRINTER",
+            "count": 14,
+            "share_percent": 93.33,
+            "cumulative_percent": 93.33
+          },
+          {
+            "key": "PLACER",
+            "count": 1,
+            "share_percent": 6.67,
+            "cumulative_percent": 100
+          }
+        ]
+      }
+    },
+    {
+      "server": "opcua",
+      "tool": "opcua_read_signals",
+      "args": {
+        "names": [
+          "L2.Printer.SqueegeePressureN"
+        ]
+      },
+      "result": {
+        "values": [
+          {
+            "name": "L2.Printer.SqueegeePressureN",
+            "value": 40.7,
+            "unit": "N",
+            "at": "2026-01-15T13:59:00Z",
+            "quality": "good",
+            "in_normal_range": false
+          }
+        ]
+      }
+    },
+    {
+      "server": "opcua",
+      "tool": "opcua_get_signal_history",
+      "args": {
+        "name": "L2.Printer.SqueegeePressureN",
+        "start": "2026-01-15T11:00:00Z",
+        "end": "2026-01-15T14:00:00Z",
+        "buckets": 6
+      },
+      "result": {
+        "name": "L2.Printer.SqueegeePressureN",
+        "unit": "N",
+        "normal_low": 45.0,
+        "normal_high": 60.0,
+        "samples": 180,
+        "bad_samples": 0,
+        "samples_out_of_range": 90,
+        "first_out_of_range_at": "2026-01-15T12:30:00Z",
+        "buckets": [
+          {
+            "start": "2026-01-15T11:00:00Z",
+            "minimum": 50.6,
+            "mean": 51.84,
+            "maximum": 53.6
+          },
+          {
+            "start": "2026-01-15T11:30:00Z",
+            "minimum": 50.9,
+            "mean": 52.24,
+            "maximum": 54.1
+          },
+          {
+            "start": "2026-01-15T12:00:00Z",
+            "minimum": 50.7,
+            "mean": 51.97,
+            "maximum": 53.7
+          },
+          {
+            "start": "2026-01-15T12:30:00Z",
+            "minimum": 39.6,
+            "mean": 40.89,
+            "maximum": 42.2
+          },
+          {
+            "start": "2026-01-15T13:00:00Z",
+            "minimum": 39.9,
+            "mean": 41.02,
+            "maximum": 42.2
+          },
+          {
+            "start": "2026-01-15T13:30:00Z",
+            "minimum": 40.1,
+            "mean": 41.22,
+            "maximum": 43.1
+          }
+        ]
+      }
+    }
+  ]
+}
