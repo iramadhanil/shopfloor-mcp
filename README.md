@@ -32,7 +32,7 @@ The recorded calls ([cassette](harness/cassettes/why_did_wo_1003_lose_yield.json
 4. Mispicks went out of range at 09:36, before the vacuum limit was crossed: the limit is too loose to warn in time.
 5. The first stop reseated the feeder and mispicks came back. The second cleaned nozzle 7, and WO-1004 passed 98.81%.
 
-These steps were written by hand as a scenario. They show what the tools can answer, not how well a given model finds the path.
+These steps are a fixed scenario. They show what the tools can answer, not how well a given model finds the path.
 
 ## Run it
 
