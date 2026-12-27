@@ -1,5 +1,7 @@
 # Shop-Floor MCP Toolkit
 
+[![CI](https://github.com/iramadhanil/shopfloor-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/iramadhanil/shopfloor-mcp/actions/workflows/ci.yml)
+
 Two [Model Context Protocol](https://modelcontextprotocol.io) servers that let an LLM agent look at a production line without being able to touch it, and a harness that proves both.
 
 - **`shopfloor-opcua`** (Python) reads machine signals over OPC UA: current values and history.
